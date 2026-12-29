@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-dna"
+version = "0.1.0"
+description = "Watch and measure any video's editing DNA: cuts, shot lengths, pace, loudness, palette, transcript and timestamped contact sheets."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Shaurya Tayal" }]
+keywords = ["video", "ffmpeg", "whisper", "editing", "analysis", "yt-dlp"]
+dependencies = [
+    "Pillow>=10",
+    "faster-whisper>=1.0",
+    "numpy",
+    "yt-dlp",
+]
+
+[project.scripts]
+video-dna = "video_dna.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/zxather19/video-dna"
+
+[tool.setuptools.packages.find]
+where = ["src"]
